@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 Coisas que Eu Odeio em Você</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:    #C94B6D;
+    --rose-light: #F2C4CE;
+    --rose-pale: #FDF0F3;
+    --ink:     #1A1018;
+    --ink-soft: #3D2B38;
+    --cream:   #FFF8F5;
+    --gold:    #C9963B;
+    --gold-light: #F5E6C8;
+    --muted:   #7A6070;
+    --divider: rgba(201,75,109,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, rgba(201,75,109,0.22) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 100%, rgba(201,150,59,0.14) 0%, transparent 60%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 6.5rem);
+    font-weight: 700;
+    font-style: italic;
+    color: #fff;
+    line-height: 1.05;
+    position: relative;
+    max-width: 900px;
+  }
+
+  .hero-title span {
+    color: var(--rose);
+    font-style: normal;
+  }
+
+  .hero-number {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 15vw, 12rem);
+    font-weight: 700;
+    font-style: normal;
+    color: rgba(255,255,255,0.06);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: -0.04em;
+    z-index: 0;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--rose);
+    margin: 2rem auto;
+    position: relative;
+  }
+
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    color: rgba(255,255,255,0.72);
+    max-width: 580px;
+    position: relative;
+  }
+
+  .hero-meta {
+    margin-top: 2.5rem;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    position: relative;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,248,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--divider);
+    padding: 0 2rem;
+  }
+
+  .nav-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  nav a {
+    display: inline-block;
+    padding: 1.1rem 1.2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  nav a:hover {
+    color: var(--rose);
+    border-bottom-color: var(--rose);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.8rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  p {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    margin-bottom: 1.2rem;
+    max-width: 68ch;
+  }
+
+  hr.section-rule {
+    border: none;
+    border-top: 1px solid var(--divider);
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* ── SINOPSE ── */
+  .synopsis-pull {
+    border-left: 3px solid var(--rose);
+    padding: 1.2rem 1.6rem;
+    margin: 2rem 0;
+    background: var(--rose-pale);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .synopsis-pull p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ── AUTOR ── */
+  .autor-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    align-items: start;
+    background: #fff;
+    border: 1px solid var(--divider);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .autor-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--rose-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--rose);
+    flex-shrink: 0;
+  }
+
+  .autor-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+  }
+
+  .autor-role {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--rose);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+
+  .autor-card p {
+    margin-bottom: 0.8rem;
+  }
+
+  /* ── TEMAS ── */
+  .temas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+  }
+
+  .tema-card {
+    background: #fff;
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .tema-card:hover {
+    border-color: var(--rose);
+    transform: translateY(-2px);
+  }
+
+  .tema-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .tema-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .tema-card p {
+    font-size: 0.93rem;
+    margin: 0;
+    color: var(--muted);
+  }
+
+  /* ── OPINIÃO ── */
+  .opiniao-section {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 0;
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .opiniao-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .opiniao-section .section-eyebrow { color: var(--rose-light); }
+  .opiniao-section h2 { color: #fff; }
+  .opiniao-section h2 em { color: var(--rose); }
+  .opiniao-section p { color: rgba(255,255,255,0.72); max-width: 68ch; }
+
+  .stars {
+    display: flex;
+    gap: 4px;
+    margin: 1.5rem 0;
+  }
+
+  .star {
+    width: 28px;
+    height: 28px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  .recomendacao {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(201,75,109,0.18);
+    border: 1px solid rgba(201,75,109,0.4);
+    border-radius: 40px;
+    padding: 0.7rem 1.4rem;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--rose-light);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+  }
+
+  footer span {
+    color: var(--rose);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .autor-card { grid-template-columns: 1fr; }
+    .autor-avatar { margin: 0 auto; }
+    .temas-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-number" aria-hidden="true">10</div>
+  <p class="hero-eyebrow" style="position:relative;">Trabalho de Português &mdash; Obra Favorita</p>
+  <h1 class="hero-title" style="position:relative;">
+    10 Coisas que Eu<br><span>Odeio</span> em Você
+  </h1>
+  <div class="hero-divider" style="position:relative;"></div>
+  <p class="hero-tagline" style="position:relative;">
+    "Às vezes, o maior ato de coragem é deixar que alguém te conheça de verdade."
+  </p>
+  <p class="hero-meta">1999 · Comédia Romântica · 97 min</p>
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Rolar</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav aria-label="Navegação principal">
+  <div class="nav-inner">
+    <a href="#sinopse">Sinopse</a>
+    <a href="#autor">Criador</a>
+    <a href="#temas">Temas</a>
+    <a href="#opiniao">Minha Opinião</a>
+  </div>
+</nav>
+
+<!-- SINOPSE -->
+<section id="sinopse">
+  <p class="section-eyebrow">Sobre o Filme</p>
+  <h2>Uma história de amor <em>disfarçada</em> de complicação</h2>
+
+  <div class="synopsis-pull">
+    <p>No colégio Padua, uma regra é imutável: a doce e ingênua Bianca Stratford só pode namorar quando sua irmã mais velha, a irônica e antissocial Kat, também namorar. O problema? Kat odeia absolutamente todos.</p>
+  </div>
+
+  <p>Cameron, um garoto novo e apaixonado por Bianca, traça um plano: convencer alguém a cortejar Kat para que Bianca fique livre para sair com ele. A escolha recai sobre Patrick Verona — o aluno mais misterioso e intimidador da escola, que tem uma reputação sombria e inexplicável.</p>
+
+  <p>O que começa como uma armação calculada logo escapa ao controle. Entre provocações, batalhas de palavras afiadas e momentos de vulnerabilidade inesperada, Kat e Patrick descobrem que as muralhas que construímos para nos proteger às vezes nos isolam das pessoas que mais precisamos.</p>
+
+  <p>Baseado livremente em <em>A Megera Domada</em> de William Shakespeare, o filme transpõe com inteligência e humor os dilemas do clássico elizabetano para os corredores de um colégio americano nos anos 1990.</p>
+</section>
+
+<hr class="section-rule">
+
+<!-- AUTOR / CRIADOR -->
+<section id="autor">
+  <p class="section-eyebrow">Quem fez isso acontecer</p>
+  <h2>O <em>cineasta</em> por trás da obra</h2>
+
+  <div class="autor-card">
+    <div class="autor-avatar" aria-hidden="true">GJ</div>
+    <div>
+      <p class="autor-name">Gil Junger</p>
+      <p class="autor-role">Diretor</p>
+      <p>Gil Junger é um diretor e produtor americano com vasta experiência na televisão antes de estrear no cinema com <em>10 Coisas que Eu Odeio em Você</em> (1999). Trabalhou em séries de sucesso como <em>Ellen</em> e <em>Boy Meets World</em>, o que lhe deu uma sensibilidade especial para retratar jovens de forma autêntica e bem-humorada.</p>
+      <p>Seu maior mérito em <em>10 Coisas</em> foi equilibrar a comédia leve com momentos de genuína profundidade emocional. Em vez de caricaturizar os personagens, Junger os tratou como seres humanos reais — com feridas, contradições e crescimento. O resultado é um filme que, décadas depois, ainda ressoa como verdadeiro.</p>
+      <p>O roteiro foi escrito por Karen McCullah e Kirsten Smith, dupla que soube modernizar Shakespeare sem trair a essência da obra original. A trilha sonora icônica, que inclui a inesquecível cena de <em>Can't Take My Eyes Off You</em>, completa o que se tornou um dos maiores clássicos do gênero.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<!-- TEMAS -->
+<section id="temas">
+  <p class="section-eyebrow">O que o filme tem a dizer</p>
+  <h2>Os grandes <em>temas</em> da obra</h2>
+
+  <div class="temas-grid">
+    <div class="tema-card">
+      <div class="tema-icon" aria-hidden="true">🛡️</div>
+      <p class="tema-title">Vulnerabilidade e autopreservação</p>
+      <p>Kat ergueu muros para nunca mais ser machucada. O filme explora como a armadura que nos protege pode também nos prender — e o quanto custa baixar a guarda.</p>
+    </div>
+    <div class="tema-card">
+      <div class="tema-icon" aria-hidden="true">🎭</div>
+      <p class="tema-title">Aparência versus essência</p>
+      <p>Patrick parece perigoso; Kat parece cruel; Cameron parece inocente. Ninguém é o que aparenta. O filme desafia o julgamento baseado em rótulos e reputação.</p>
+    </div>
+    <div class="tema-card">
+      <div class="tema-icon" aria-hidden="true">💬</div>
+      <p class="tema-title">Comunicação e honestidade</p>
+      <p>Os maiores conflitos surgem de segredos e meias-verdades. A resolução, quando vem, exige coragem para dizer o que é real — mesmo quando dói.</p>
+    </div>
+    <div class="tema-card">
+      <div class="tema-icon" aria-hidden="true">🌱</div>
+      <p class="tema-title">Identidade na adolescência</p>
+      <p>Bianca descobre que ser popular não é quem ela é. Kat aprende que resistir ao mundo não é o mesmo que ser livre. Os dois caminhos mostram facetas da mesma busca por si mesmo.</p>
+    </div>
+    <div class="tema-card">
+      <div class="tema-icon" aria-hidden="true">♟️</div>
+      <p class="tema-title">Manipulação e consequências</p>
+      <p>O plano de Cameron parece inofensivo — mas o filme não deixa ninguém escapar sem responsabilidade. Cada manipulação tem um custo emocional real.</p>
+    </div>
+    <div class="tema-card">
+      <div class="tema-icon" aria-hidden="true">📖</div>
+      <p class="tema-title">Diálogo com Shakespeare</p>
+      <p>A obra resgata os temas de <em>A Megera Domada</em> — mas subverte o machismo do original. Aqui, Kat não é "domada": ela escolhe se abrir, no seu tempo, por seus próprios motivos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIÃO -->
+<div class="opiniao-section">
+  <div class="opiniao-inner" id="opiniao">
+    <p class="section-eyebrow">Por que eu amo</p>
+    <h2>Minha <em>opinião</em> pessoal</h2>
+
+    <div class="stars" aria-label="5 de 5 estrelas">
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+    </div>
+
+    <p><em>10 Coisas que Eu Odeio em Você</em> é, para mim, a prova de que um filme de comédia romântica pode ser muito mais do que entretenimento fácil. Desde a primeira vez que assisti, fui capturado pela forma como o filme respeita a inteligência dos personagens — e do espectador.</p>
+
+    <p>Kat Stratford é um dos personagens femininos mais bem escritos do cinema adolescente dos anos 90. Ela não é difícil por ser "malvada": ela é difícil porque foi magoada, porque leu Sylvia Plath, porque pensa por conta própria. Ver alguém assim no centro de uma história romântica foi uma revelação.</p>
+
+    <p>A química entre Julia Stiles e Heath Ledger é irresistível — e a famosa cena do estádio, com <em>Can't Take My Eyes Off You</em>, é uma das sequências mais encantadoras que já vi. Ao mesmo tempo, o filme nunca perde o fio do humor: cada diálogo tem agilidade e personalidade.</p>
+
+    <p>O que mais me marca, porém, é a conclusão emocional: o filme entende que amar alguém não é domá-lo, mas reconhecê-lo. Isso o torna atemporal — e muito mais sofisticado do que parece à primeira vista.</p>
+
+    <p><strong>Recomendo para qualquer pessoa</strong> que queira uma obra que faça rir, emocionar e, de quebra, descobrir Shakespeare sem perceber.</p>
+
+    <div class="recomendacao">
+      ♥ &nbsp; Recomendação: essencial para amantes de cinema e literatura
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Trabalho de Português &nbsp;·&nbsp; <span>10 Coisas que Eu Odeio em Você</span> (1999) &nbsp;·&nbsp; Dir. Gil Junger</p>
+</footer>
+
+</body>
+</html>
